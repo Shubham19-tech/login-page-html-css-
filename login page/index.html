@@ -1,0 +1,80 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beautiful Login — Shubhi UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="hero">
+      <div class="logo">
+        <div class="mark">S</div>
+        <div>
+          <div class="brand">Shubh · Smart Login</div>
+          <div class="tag">Secure — Fast — Friendly</div>
+        </div>
+      </div>
+      <h1>Welcome back — Nice to see you!</h1>
+      <p>Sign in to continue to your dashboard. We keep your account safe with industry‑grade encryption and friendly UX.</p>
+      <div class="feature-list">
+        <div class="feature"><div class="dot">✓</div><div><strong>Fast sign-in</strong><span class="tag">Email or Username</span></div></div>
+        <div class="feature"><div class="dot">🔒</div><div><strong>Secure by default</strong><span class="tag">Two‑layered protection</span></div></div>
+        <div class="feature"><div class="dot">⚡</div><div><strong>Smooth animations</strong><span class="tag">No jank, pure CSS</span></div></div>
+      </div>
+    </aside>
+
+    <main class="card">
+      <h2>Sign in to your account</h2>
+      <p class="small">Use your university username (USN) or email to login.</p>
+      <form id="loginForm" onsubmit="return handleSubmit(event)">
+        <div>
+          <label for="usn">USN or Email</label>
+          <input id="usn" class="input" name="usn" type="text" placeholder="eg. 0192CS231045 or you@college.edu" required autocomplete="username">
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input id="password" class="input" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password" style="flex:1">
+            <button type="button" onclick="togglePassword()" class="btn ghost">Show</button>
+          </div>
+        </div>
+        <div class="row" style="justify-content:space-between; margin-top:4px;">
+          <label class="checkbox"><input type="checkbox" name="remember"> Remember me</label>
+          <a href="#" class="muted-link">Forgot password?</a>
+        </div>
+        <div style="margin-top:6px;">
+          <button class="btn" type="submit">Sign in</button>
+        </div>
+        <div class="small-note">or continue with</div>
+        <div class="socials">
+          <button type="button" class="btn ghost">Google</button>
+          <button type="button" class="btn ghost">GitHub</button>
+        </div>
+        <div class="small-note">Don't have an account? <a href="#" style="color:var(--accent); font-weight:600; text-decoration:none;">Create account</a></div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    function togglePassword(){
+      const p = document.getElementById('password');
+      const btn = event.currentTarget || event.target;
+      if(p.type === 'password'){ p.type = 'text'; btn.textContent = 'Hide'; }
+      else { p.type = 'password'; btn.textContent = 'Show'; }
+    }
+    function handleSubmit(e){
+      e.preventDefault();
+      const usn = document.getElementById('usn').value.trim();
+      const pass = document.getElementById('password').value;
+      if(usn.length < 3){ alert('Please enter a valid USN or email.'); return false }
+      if(pass.length < 6){ alert('Password must be 6+ characters.'); return false }
+      alert('Signed in successfully — demo only!')
+      return false;
+    }
+  </script>
+</body>
+</html>
